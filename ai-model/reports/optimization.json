@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-09T17:43:42+00:00",
+  "rate": 7.0,
+  "domains": {
+    "residential": {
+      "mean_kwh_per_hour": 0.689,
+      "baseload_kwh": 0.369,
+      "off_hours_mean_kwh": 0.527,
+      "off_hours_excess_kwh_per_year": 470.9,
+      "savings_if_halved_kwh_per_year": 235.5,
+      "savings_if_halved_cost_per_year": 1648.2,
+      "p95_kwh": 1.543,
+      "peak_hours_per_year": 438,
+      "peak_shave_10pct_kwh_per_year": 73.8
+    },
+    "commercial": {
+      "mean_kwh_per_hour": 35.486,
+      "baseload_kwh": 13.802,
+      "off_hours_mean_kwh": 17.083,
+      "off_hours_excess_kwh_per_year": 10125.9,
+      "savings_if_halved_kwh_per_year": 5062.9,
+      "savings_if_halved_cost_per_year": 35440.5,
+      "p95_kwh": 66.932,
+      "peak_hours_per_year": 438,
+      "peak_shave_10pct_kwh_per_year": 3031.1
+    },
+    "industrial": {
+      "mean_kwh_per_hour": 56.923,
+      "baseload_kwh": 34.004,
+      "off_hours_mean_kwh": 39.471,
+      "off_hours_excess_kwh_per_year": 19909.3,
+      "savings_if_halved_kwh_per_year": 9954.7,
+      "savings_if_halved_cost_per_year": 69682.7,
+      "p95_kwh": 87.925,
+      "peak_hours_per_year": 438,
+      "peak_shave_10pct_kwh_per_year": 4069.6
+    }
+  }
+}

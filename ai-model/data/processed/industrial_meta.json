@@ -1,0 +1,20 @@
+{
+  "domain": "industrial",
+  "source_file": "user_upload.csv",
+  "is_real": true,
+  "label": "REAL DATA",
+  "rows": 8760,
+  "start": "2024-01-01 00:00:00",
+  "end": "2024-12-30 23:00:00",
+  "days": 365.0,
+  "mean_kwh_per_hour": 56.9226,
+  "cleaning_log": [
+    "loaded 8760 raw rows from user_upload.csv (kwh_sum)",
+    "dropped 0 rows with unreadable timestamps and 0 duplicate timestamps",
+    "resampled to 8760 hourly points",
+    "removed 0 negative values",
+    "interpolated 0 missing hours (gaps <= 6 h); 0 hours left missing and dropped",
+    "capped 0 extreme outliers above 153.262 kWh"
+  ],
+  "cleaned_at": "2026-12-09T17:39:59+00:00"
+}

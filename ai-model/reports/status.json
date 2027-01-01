@@ -1,0 +1,33 @@
+{
+  "state": "done",
+  "started_at": "2026-12-09T17:39:54+00:00",
+  "step": "finished",
+  "log": [
+    {
+      "step": "download",
+      "seconds": 2.8,
+      "ok": true,
+      "output": "\nManual downloads (cannot be automated):\n - [residential] CEEW India smart meters (CC0): download from the CEEW Harvard Dataverse page, save one CSV into data/raw/residential/\n - [commercial] I-BLEND India (1-minute): download from the I-BLEND publication page, save one CSV into data/raw/commercial/\n - [industrial] Ausgrid solar homes (Australia): download from the Ausgrid website, save one CSV into data/raw/industrial/ (used later for solar work)\n\n"
+    },
+    {
+      "step": "clean",
+      "seconds": 2.5,
+      "ok": true,
+      "output": "[residential] REAL DATA: 2880 hourly rows (2024-01-01 00:00:00 -> 2024-04-29 23:00:00)\n   - loaded 2880 raw rows from user_upload.csv (kwh_sum)\n   - dropped 0 rows with unreadable timestamps and 0 duplicate timestamps\n   - resampled to 2880 hourly points\n   - removed 0 negative values\n   - interpolated 0 missing hours (gaps <= 6 h); 0 hours left missing and dropped\n   - capped 0 extreme outliers above 3.071 kWh\n[commercial] REAL DATA: 4320 hourly rows (2024-01-01 00:00:00 -> 2024-06-28 23:00:00)\n   - loaded 4320 raw rows from user_upload.csv (kwh_sum)\n   - dropped 0 rows with unreadable timestamps and 0 duplicate timestamps\n   - resampled to 4320 hourly points\n   - removed 0 negative values\n   - interpolated 0 missing hours (gaps <= 6 h); 0 hours left missing and dropped\n   - capped 0 extreme outliers above 110.989 kWh\n[industrial] REAL DATA: 8760 hourly rows (2024-01-01 00:00:00 -> 2024-12-30 23:00:00)\n   - loaded 8760 raw rows from user_upload.csv (kwh_sum)\n   - dropped 0 rows with unreadable timestamps and 0 duplicate timestamps\n   - resampled to 8760 hourly points\n   - removed 0 negative values\n   - interpolated 0 missing hours (gaps <= 6 h); 0 hours left missing and dropped\n   - capped 0 extreme outliers above 153.262 kWh\n"
+    },
+    {
+      "step": "train",
+      "seconds": 213.6,
+      "ok": true,
+      "output": "[residential] hourly +1: best=random_forest  test MAE=0.0430  R2=0.980  vs baseline +39.3%  (11s)\n[residential] hourly +6: best=gradient_boosting  test MAE=0.0432  R2=0.979  vs baseline +39.6%  (20s)\n[residential] hourly +12: best=random_forest  test MAE=0.0450  R2=0.977  vs baseline +36.8%  (11s)\n[residential] hourly +24: best=random_forest  test MAE=0.0423  R2=0.980  vs baseline +40.1%  (13s)\n[commercial] hourly +1: best=random_forest  test MAE=1.9163  R2=0.982  vs baseline +59.4%  (13s)\n[commercial] hourly +6: best=random_forest  test MAE=1.8480  R2=0.983  vs baseline +60.1%  (14s)\n[commercial] hourly +12: best=random_forest  test MAE=1.9208  R2=0.982  vs baseline +58.0%  (16s)\n[commercial] hourly +24: best=random_forest  test MAE=1.8824  R2=0.983  vs baseline +59.3%  (14s)\n[industrial] hourly +1: best=random_forest  test MAE=2.9848  R2=0.940  vs baseline +59.8%  (20s)\n[industrial] hourly +6: best=gradient_boosting  test MAE=2.9150  R2=0.943  vs baseline +60.8%  (22s)\n[industrial] hourly +12: best=gradient_boosting  test MAE=2.9278  R2=0.943  vs baseline +60.7%  (22s)\n[industrial] hourly +24: best=gradient_boosting  test MAE=2.9172  R2=0.944  vs baseline +60.5%  (19s)\n[industrial] daily +7: best=ridge  test MAE=53.6347  R2=0.907  vs baseline -115.6%  (6s)\n[industrial] daily +30: best=ridge  test MAE=135.1564  R2=0.280  vs baseline -39.1%  (3s)\nsaved reports/metrics.json\n"
+    },
+    {
+      "step": "evaluate",
+      "seconds": 9.1,
+      "ok": true,
+      "output": "verified 14 saved models - all reproduce the training report\nwrote reports/report.md and reports/optimization.json\n"
+    }
+  ],
+  "updated_at": "2026-12-09T17:43:42+00:00",
+  "finished_at": "2026-12-09T17:43:42+00:00"
+}

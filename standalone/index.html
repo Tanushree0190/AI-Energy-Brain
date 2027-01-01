@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Energy Brain</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131a2e;--p2:#18213a;--line:#25304f;--text:#e6ebf8;--muted:#8b97b8;--ac:#22d3a0;--ac2:#6c8cff;--warn:#fbbf24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(1000px 500px at 85% -10%,#18224d,transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1200px;margin:auto;padding:24px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+header small{color:var(--ac);letter-spacing:.14em;font-size:11px;font-weight:700}h1{margin:4px 0;font-size:27px}header p{margin:0;color:var(--muted);font-size:14px}
+nav{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:6px;border-radius:14px;margin-bottom:18px;overflow-x:auto}
+nav button{background:none;border:0;color:var(--muted);padding:10px 15px;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap;font-size:14px}
+nav button.on{background:var(--p2);color:var(--ac);box-shadow:inset 0 0 0 1px var(--line)}
+.tab{display:none}.tab.on{display:block}
+.g{display:grid;gap:16px;margin-bottom:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g21{grid-template-columns:2fr 1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h2{font-size:16px;margin:0 0 4px}.card h3{font-size:13px;margin:0 0 12px;color:var(--muted);font-weight:500}
+.k small{color:var(--muted);font-size:12px}.k b{display:block;font-size:25px;margin-top:8px;color:var(--ac)}.k.b b{color:var(--ac2)}.k.w b{color:var(--warn)}
+.ch{position:relative;height:280px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0}
+input,select{display:block;width:100%;padding:11px;background:#0e1527;color:var(--text);border:1px solid var(--line);border-radius:8px;margin-top:6px;font-size:14px}
+button.p{background:linear-gradient(135deg,#1fcf9b,#16a87c);color:#05241b;font-weight:700;border:0;border-radius:9px;padding:11px 18px;cursor:pointer;font-size:14px;margin-top:6px}
+button.gh{background:var(--p2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
+.res{background:linear-gradient(135deg,#0f3b31,#12294a);border:1px solid #1d6b58;border-radius:12px;padding:18px}.res .big{font-size:36px;font-weight:800;color:var(--ac);margin:4px 0}
+.muted{color:var(--muted);font-size:12px}ul{padding-left:18px;margin:0}li{margin:9px 0;line-height:1.5;font-size:14px}
+pre{background:#0e1527;border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto;font-size:12px;color:#9fe8d0;line-height:1.6}
+.tw{overflow:auto;max-height:480px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{color:var(--muted);position:sticky;top:0;background:var(--panel)}td,th{padding:10px;border-bottom:1px solid var(--line)}
+.pill{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700}.pill.iot{background:#1c2b5a;color:var(--ac2)}.pill.manual{background:#0f3b31;color:var(--ac)}
+.tb{display:flex;gap:10px;margin-bottom:12px}.tb input,.tb select{margin:0}
+.toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--p2);border:1px solid var(--ac);padding:12px 16px;border-radius:10px;display:none;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2,.g3,.g21{grid-template-columns:1fr}}
+@media print{header,nav,.noprint,footer,.toast{display:none!important}body{background:#fff!important;color:#000!important}.card{background:#fff!important;border-color:#ccc!important}.muted,th{color:#444!important}}
+</style></head><body><main>
+<header><div><small>SMART BUILDING MANAGEMENT</small><h1>⚡ AI Energy Brain</h1><p>Monitor energy, costs and smart insights.</p></div><button class="gh" id="reset">↺ Reset demo data</button></header>
+<nav id="nav"></nav>
+
+<section class="tab" id="t0">
+<div class="g g4"><div class="card k"><small>Total recorded energy</small><b id="k1"></b></div><div class="card k w"><small>Estimated cost (₹7/unit)</small><b id="k2"></b></div><div class="card k b"><small>Manual usage</small><b id="k3"></b></div><div class="card k b"><small>IoT usage</small><b id="k4"></b></div></div>
+<div class="g g21"><div class="card"><h2>Cumulative energy</h2><h3>Running total of readings</h3><div class="ch"><canvas id="c1"></canvas></div></div><div class="card"><h2>Source split</h2><h3>Manual vs IoT</h3><div class="ch"><canvas id="c2"></canvas></div></div></div>
+<div class="g g2"><div class="card"><h2>Energy by appliance</h2><h3>From your readings</h3><div class="ch"><canvas id="c3"></canvas></div></div><div class="card"><h2>Energy recommendations</h2><h3>Rule-based tips</h3><ul id="tips"></ul></div></div>
+</section>
+
+<section class="tab" id="t1"><div class="g g2">
+<div class="card"><h2>Manual appliance entry</h2><h3>kWh = watts × hours × days ÷ 1000</h3>
+<label>Appliance<input id="fa" value="Fan"></label><label>Power (watts)<input id="fw" type="number" min="0.1" value="75"></label><label>Hours per day<input id="fh" type="number" step="0.1" min="0.1" max="24" value="8"></label><label>Number of days<input id="fd" type="number" min="1" value="1"></label><button class="p" id="save">Save reading</button></div>
+<div class="card"><h2>Live preview</h2><h3>Calculated before saving</h3><div class="res"><small class="muted">Estimated energy</small><div class="big" id="pv"></div><div id="pc"></div></div><div class="ch" style="height:200px;margin-top:14px"><canvas id="c4"></canvas></div></div></div></section>
+
+<section class="tab" id="t2"><div class="g g2">
+<div class="card"><h2>🤖 AI Energy Consumption Prediction</h2><h3>Estimate usage for any appliance</h3>
+<label>Appliance power (watts)<input id="pw" type="number" min="0.1" value="100"></label><label>Usage hours per day<input id="ph" type="number" step="0.1" min="0.1" max="24" value="5"></label><label>Number of days<input id="pd" type="number" min="1" value="30"></label><button class="p" id="pr">Predict Energy Usage</button>
+<p class="muted">Runs in your browser. The trained model's output matches watts × hours × days ÷ 1000 on your dataset, so this uses that relation. The Python Random Forest in the project needs the Node backend.</p></div>
+<div class="card"><h2>Prediction result</h2><h3 id="ps">Press Predict to see the result</h3><div id="pres"></div><div class="ch" style="height:220px;margin-top:14px"><canvas id="c5"></canvas></div></div></div></section>
+
+<section class="tab" id="t3">
+<div class="g g4"><div class="card k"><small>Training records</small><b id="d1"></b></div><div class="card k b"><small>Total dataset energy</small><b id="d2"></b></div><div class="card k w"><small>Appliance types</small><b id="d3"></b></div><div class="card k"><small>Avg per record</small><b id="d4"></b></div></div>
+<div class="g g2"><div class="card"><h2>Energy by appliance</h2><h3>Total kWh across dataset</h3><div class="ch"><canvas id="c6"></canvas></div></div><div class="card"><h2>Monthly trend</h2><h3>kWh per month</h3><div class="ch"><canvas id="c7"></canvas></div></div></div>
+<div class="g g3"><div class="card"><h2>Manual vs IoT</h2><h3>Dataset source</h3><div class="ch"><canvas id="c8"></canvas></div></div><div class="card"><h2>Average wattage</h2><h3>Per appliance</h3><div class="ch"><canvas id="c9"></canvas></div></div><div class="card"><h2>Watts vs energy</h2><h3>Sampled records</h3><div class="ch"><canvas id="c10"></canvas></div></div></div></section>
+
+<section class="tab" id="t4"><div class="g g21">
+<div class="card"><h2>Live IoT power</h2><h3>ESP32 + PZEM-004T readings</h3><div class="ch" style="height:330px"><canvas id="c11"></canvas></div></div>
+<div class="card"><h2>Latest device reading</h2><h3>&nbsp;</h3><ul id="dev"></ul><button class="gh" id="sim" style="margin-top:14px">Simulate IoT reading</button></div></div>
+<div class="card"><h2>Connect your ESP32</h2><h3>POST readings to your backend with an API key</h3><pre>POST http://&lt;your-pc-ip&gt;:5000/api/readings/iot
+x-api-key: &lt;IOT_API_KEY&gt;
+
+{"deviceId":"esp32-01","voltage":230.1,"current":0.412,"power":76.3,"energyKwh":1.254}</pre><p class="muted">Mains wiring is hazardous. Use a correctly rated enclosed isolated meter and a qualified electrician.</p></div></section>
+
+<section class="tab" id="t5"><div class="card"><h2>All readings</h2><h3 id="cnt"></h3><div class="tb"><input id="q" placeholder="Search appliance…"><select id="sf" style="width:150px"><option value="all">All sources</option><option value="manual">Manual</option><option value="iot">IoT</option></select></div><div class="tw"><table><thead><tr><th>Source</th><th>Appliance</th><th>Watts</th><th>Energy</th><th>Date</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+
+<footer>AI Energy Brain · College Mini Project</footer></main><div class="toast" id="toast"></div>
+<script>
+const D={"n":1200,"total":23947.4,"apps":[["Air Conditioner",11351.1,1467],["Refrigerator",5277.0,176],["Desktop Computer",1700.7,201],["Water Heater",1081.2,2004],["Water Pump",821.4,738],["Television",749.3,110],["Ceiling Fan",609.6,74],["Laptop",586.6,64],["Electric Kettle",493.7,1454],["Washing Machine",491.3,499],["Microwave",296.5,1193],["Electric Iron",246.3,981],["Mixer Grinder",132.6,486],["Phone Charger",67.9,10],["LED Bulb",42.4,9]],"src":{"iot":7910.9,"manual":16036.5},"mon":{"2026-01":3167.4,"2026-02":2927.5,"2026-03":2788.6,"2026-04":2711.4,"2026-05":3893.4,"2026-06":2410.0,"2026-07":2766.5,"2026-08":2877.4,"2026-09":405.4},"scatter":[[76,10.67],[496,4.12],[180,41.95],[11,1.03],[99,6.46],[10,0.83],[1334,4.56],[194,36.04],[647,12.71],[1346,191.88],[86,4.61],[882,1.57],[954,3.47],[10,0.84],[113,5.32],[782,9.5],[10,0.7],[495,8.12],[74,11.13],[1337,113.85],[195,48.12],[95,8.25],[10,0.75],[453,1.31],[735,9.8],[9,0.92],[1122,5.69],[75,8.87],[525,12.32],[187,49.55],[1188,2.76],[173,48.93],[9,0.88],[63,5.86],[1105,2.61],[9,0.58],[1661,174.68],[10,0.88],[63,4.5],[1453,7.89],[83,9.86],[117,9.1],[565,1.14],[11,0.62],[755,8.13],[1254,128.8],[553,3.83],[1237,2.38],[633,9.3],[128,8.22],[232,27.66],[469,1.26],[7,0.39],[97,7.82],[173,64.38],[10,1.17],[83,11.65],[77,6.31],[10,1.26],[203,66.55],[1274,2.69],[78,7.9],[1263,116.65],[485,8.83],[1703,117.26],[11,0.91],[511,2.17],[413,6.75],[611,9.22],[1362,6.35],[513,8.99],[213,64.52],[493,9.54],[61,9.76],[972,1.72],[121,11.62],[157,32.91],[1040,3.25],[900,3.55],[1354,13.33],[1479,150.21],[83,7.24],[1074,1.5],[2037,15.58],[872,12.5],[62,4.51],[65,3.69],[2093,5.06],[444,2.86],[1316,137.89],[691,14.62],[663,7.4],[1451,124.89],[197,64.3],[8,0.44],[119,8.7],[65,13.66],[111,3.99],[684,7.53],[81,7.14],[439,2.31],[1440,6.94],[8,0.17],[205,19.05],[82,5.42],[413,9.41],[487,0.68],[206,28.93],[204,20.7],[167,45.11],[681,9.34],[576,5.08],[178,47.12],[58,7.81],[87,10.05],[60,9.79],[177,52.06],[715,6.88],[228,20.98],[529,2.14],[73,5.94],[190,55.8],[472,7.77],[11,0.84],[497,0.55],[184,62.18],[77,8.14],[9,0.52],[897,3.38],[657,13.01],[884,3.41],[120,10.08],[544,4.67],[914,13.12],[555,0.83],[109,10.46],[166,22.77],[84,7.78],[64,6.49],[1775,13.66],[68,6.06],[214,15.65],[192,36.54],[11,0.39],[8,0.58],[105,7.81],[172,55.95],[1013,4.74],[65,6.86],[56,8.43]],"seed":[{"s":"manual","a":"Television","w":105.3,"v":226.2,"c":0.51,"e":7.805,"t":"2026-08-30T16:00:00"},{"s":"manual","a":"Phone Charger","w":10.1,"v":232.7,"c":0.052,"e":0.853,"t":"2026-08-30T21:00:00"},{"s":"iot","a":"Electric Iron","w":1092.6,"v":224.5,"c":5.08,"e":3.641,"t":"2026-08-31T02:00:00"},{"s":"manual","a":"LED Bulb","w":10.8,"v":227.5,"c":0.047,"e":0.729,"t":"2026-08-31T07:00:00"},{"s":"manual","a":"Ceiling Fan","w":83.8,"v":235.2,"c":0.345,"e":1.798,"t":"2026-08-31T12:00:00"},{"s":"manual","a":"Washing Machine","w":550.6,"v":224.1,"c":3.17,"e":7.009,"t":"2026-08-31T17:00:00"},{"s":"manual","a":"Water Heater","w":1981.6,"v":231.1,"c":11.318,"e":15.062,"t":"2026-08-31T22:00:00"},{"s":"manual","a":"Water Pump","w":874.3,"v":227.1,"c":3.958,"e":13.178,"t":"2026-09-01T03:00:00"},{"s":"manual","a":"Refrigerator","w":171.9,"v":229.5,"c":0.853,"e":55.947,"t":"2026-09-01T08:00:00"},{"s":"manual","a":"Refrigerator","w":149.8,"v":222.2,"c":0.77,"e":33.106,"t":"2026-09-01T13:00:00"},{"s":"manual","a":"Desktop Computer","w":202.0,"v":217.0,"c":1.001,"e":25.245,"t":"2026-09-01T18:00:00"},{"s":"iot","a":"Ceiling Fan","w":72.7,"v":223.5,"c":0.387,"e":8.208,"t":"2026-09-01T23:00:00"},{"s":"iot","a":"Phone Charger","w":7.8,"v":231.1,"c":0.041,"e":0.252,"t":"2026-09-02T04:00:00"},{"s":"manual","a":"Water Pump","w":751.0,"v":223.4,"c":4.132,"e":16.427,"t":"2026-09-02T09:00:00"},{"s":"manual","a":"Electric Kettle","w":1449.3,"v":234.1,"c":6.123,"e":5.951,"t":"2026-09-02T14:00:00"},{"s":"manual","a":"Laptop","w":62.6,"v":223.9,"c":0.34,"e":8.544,"t":"2026-09-02T19:00:00"},{"s":"manual","a":"Electric Iron","w":1013.2,"v":227.3,"c":5.215,"e":4.738,"t":"2026-09-03T00:00:00"},{"s":"iot","a":"Washing Machine","w":555.8,"v":227.1,"c":2.711,"e":6.803,"t":"2026-09-03T05:00:00"},{"s":"iot","a":"Phone Charger","w":10.0,"v":234.8,"c":0.05,"e":1.352,"t":"2026-09-03T10:00:00"},{"s":"iot","a":"Desktop Computer","w":167.0,"v":229.9,"c":0.816,"e":16.086,"t":"2026-09-03T15:00:00"},{"s":"manual","a":"Mixer Grinder","w":504.5,"v":232.8,"c":2.601,"e":2.975,"t":"2026-09-03T20:00:00"},{"s":"manual","a":"Electric Iron","w":965.1,"v":237.0,"c":4.665,"e":1.765,"t":"2026-09-04T01:00:00"},{"s":"manual","a":"Water Pump","w":644.0,"v":234.3,"c":3.294,"e":13.517,"t":"2026-09-04T06:00:00"},{"s":"manual","a":"Water Pump","w":744.1,"v":230.2,"c":3.203,"e":8.937,"t":"2026-09-04T11:00:00"},{"s":"manual","a":"Ceiling Fan","w":65.2,"v":230.0,"c":0.306,"e":6.862,"t":"2026-09-04T16:00:00"},{"s":"manual","a":"Laptop","w":72.8,"v":233.1,"c":0.31,"e":4.983,"t":"2026-09-04T21:00:00"},{"s":"iot","a":"Ceiling Fan","w":89.3,"v":228.4,"c":0.427,"e":9.398,"t":"2026-09-05T02:00:00"},{"s":"manual","a":"Desktop Computer","w":195.5,"v":237.6,"c":0.864,"e":14.37,"t":"2026-09-05T07:00:00"},{"s":"iot","a":"Water Pump","w":780.9,"v":228.2,"c":3.766,"e":17.802,"t":"2026-09-05T12:00:00"},{"s":"iot","a":"LED Bulb","w":9.8,"v":226.2,"c":0.046,"e":0.585,"t":"2026-09-05T17:00:00"},{"s":"iot","a":"Mixer Grinder","w":467.8,"v":238.8,"c":2.234,"e":3.239,"t":"2026-09-05T22:00:00"},{"s":"iot","a":"Phone Charger","w":10.7,"v":232.1,"c":0.056,"e":0.801,"t":"2026-09-06T03:00:00"},{"s":"manual","a":"Laptop","w":56.0,"v":233.4,"c":0.305,"e":8.428,"t":"2026-09-06T08:00:00"},{"s":"iot","a":"Washing Machine","w":467.0,"v":230.7,"c":2.62,"e":6.632,"t":"2026-09-06T13:00:00"},{"s":"manual","a":"Water Pump","w":701.7,"v":236.5,"c":2.942,"e":7.042,"t":"2026-09-06T18:00:00"},{"s":"iot","a":"Desktop Computer","w":226.5,"v":232.3,"c":1.03,"e":31.976,"t":"2026-09-06T23:00:00"},{"s":"manual","a":"Laptop","w":62.9,"v":224.1,"c":0.324,"e":7.054,"t":"2026-09-07T04:00:00"},{"s":"manual","a":"Refrigerator","w":193.4,"v":237.0,"c":0.988,"e":43.386,"t":"2026-09-07T09:00:00"},{"s":"manual","a":"Mixer Grinder","w":453.8,"v":229.4,"c":2.62,"e":1.278,"t":"2026-09-07T14:00:00"},{"s":"manual","a":"Desktop Computer","w":206.1,"v":229.6,"c":1.039,"e":18.492,"t":"2026-09-07T19:00:00"}]},PAL=["#22d3a0","#6c8cff","#fbbf24","#f472b6","#38bdf8","#a78bfa","#fb923c","#f87171","#34d399","#94a3b8"];
+let RATE=7;const $=i=>document.getElementById(i);
+Chart.defaults.color="#8b97b8";Chart.defaults.borderColor="#25304f";
+const O=(x={})=>({responsive:true,maintainAspectRatio:false,...x}),NL={plugins:{legend:{display:false}}};
+const CH={};function mk(id,type,data,opt){if(CH[id])CH[id].destroy();CH[id]=new Chart($(id),{type,data,options:O(opt)})}
+let R=[];try{R=JSON.parse(localStorage.getItem("aeb")||"null")}catch(e){}
+if(!R||!R.length)R=D.seed.map(x=>({...x}));
+const store=()=>{try{localStorage.setItem("aeb",JSON.stringify(R))}catch(e){}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)};
+const sum=a=>a.reduce((s,x)=>s+x.e,0),f3=n=>n.toFixed(3);
+const T=["Overview","Add Reading","AI Prediction","Dataset Analytics","IoT Monitor","Readings","Advanced Charts","Monthly Analysis","Electricity Bills","Energy Saving","Energy Storage","Solar & Renewables","Building & Industry","AI Insights","Reports & Print","Settings"];let cur=0;
+$("nav").innerHTML=T.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("");
+$("nav").onclick=e=>{if(e.target.dataset.i!=null)show(+e.target.dataset.i)};
+function show(i){cur=i;document.querySelectorAll(".tab").forEach((s,j)=>s.classList.toggle("on",i==j));document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("on",i==j));[over,prev,()=>{},dset,iot,table,adv,monthly,billing,saving,stor,solar,build,insight,report,()=>{}][i]()}
+function over(){const m=R.filter(x=>x.s=="manual"),io=R.filter(x=>x.s=="iot"),tot=sum(R);
+$("k1").textContent=f3(tot)+" kWh";$("k2").textContent="₹"+(tot*RATE).toFixed(2);$("k3").textContent=f3(sum(m))+" kWh";$("k4").textContent=f3(sum(io))+" kWh";
+let a=0;mk("c1","line",{labels:R.map(x=>x.t.slice(0,10)),datasets:[{data:R.map(x=>a+=x.e),borderColor:"#22d3a0",backgroundColor:"rgba(34,211,160,.15)",fill:true,tension:.3,pointRadius:2}]},NL);
+mk("c2","doughnut",{labels:["Manual","IoT"],datasets:[{data:[sum(m),sum(io)],backgroundColor:["#22d3a0","#6c8cff"],borderWidth:0}]});
+const g={};R.forEach(x=>g[x.a]=(g[x.a]||0)+x.e);mk("c3","bar",{labels:Object.keys(g),datasets:[{data:Object.values(g),backgroundColor:PAL,borderRadius:6}]},NL);
+const t=[];if(tot>100)t.push("Your recorded energy consumption is high. Try reducing unnecessary appliance usage.");
+if(R.some(x=>x.s=="manual"&&x.h>=8))t.push("Some appliances run 8+ hours a day. Consider reducing their operating time.");
+if(R.some(x=>x.w>=1000))t.push("High-wattage appliances detected. Monitor their usage carefully.");
+const top=Object.entries(g).sort((x,y)=>y[1]-x[1])[0];if(top)t.push(`${top[0]} uses the most energy (${top[1].toFixed(1)} kWh). Start savings there.`);
+$("tips").innerHTML=t.map(x=>`<li>${x}</li>`).join("")}
+function prev(){const w=+$("fw").value||0,h=+$("fh").value||0,d=+$("fd").value||0,e=w*h*d/1000;$("pv").textContent=f3(e)+" kWh";$("pc").textContent="Estimated cost: ₹"+(e*RATE).toFixed(2);
+mk("c4","bar",{labels:["Per day","Total"],datasets:[{data:[w*h/1000,e],backgroundColor:["#6c8cff","#22d3a0"],borderRadius:6}]},NL)}
+["fw","fh","fd"].forEach(i=>$(i).oninput=prev);
+$("save").onclick=()=>{const w=+$("fw").value,h=+$("fh").value,d=+$("fd").value,a=$("fa").value.trim();
+if(!a||w<=0||h<=0||h>24||d<=0)return toast("Enter valid appliance, watts, hours (max 24) and days.");
+R.push({s:"manual",a,w,h,d,e:+(w*h*d/1000).toFixed(3),t:new Date().toISOString()});store();toast("Saved "+(w*h*d/1000).toFixed(3)+" kWh")};
+$("pr").onclick=()=>{const w=+$("pw").value,h=+$("ph").value,d=+$("pd").value;if(w<=0||h<=0||h>24||d<=0)return toast("Enter valid watts, hours (max 24) and days.");
+const e=w*h*d/1000;$("ps").textContent="Predicted consumption";$("pres").innerHTML=`<div class="res"><div class="big">${f3(e)} kWh</div><div>Estimated cost: ₹${(e*RATE).toFixed(2)}</div><small class="muted">Estimate, not a measured reading.</small></div>`;
+mk("c5","bar",{labels:["Per day","Per week","Total"],datasets:[{data:[w*h/1000,w*h*7/1000,e],backgroundColor:["#6c8cff","#fbbf24","#22d3a0"],borderRadius:6}]},NL)};
+function dset(){$("d1").textContent=D.n;$("d2").textContent=D.total.toLocaleString()+" kWh";$("d3").textContent=D.apps.length;$("d4").textContent=(D.total/D.n).toFixed(2)+" kWh";
+const L=D.apps.map(a=>a[0]);mk("c6","bar",{labels:L,datasets:[{data:D.apps.map(a=>a[1]),backgroundColor:PAL,borderRadius:5}]},{indexAxis:"y",...NL});
+mk("c7","line",{labels:Object.keys(D.mon),datasets:[{data:Object.values(D.mon),borderColor:"#6c8cff",backgroundColor:"rgba(108,140,255,.15)",fill:true,tension:.3}]},NL);
+mk("c8","doughnut",{labels:Object.keys(D.src),datasets:[{data:Object.values(D.src),backgroundColor:["#6c8cff","#22d3a0"],borderWidth:0}]});
+mk("c9","bar",{labels:L,datasets:[{data:D.apps.map(a=>a[2]),backgroundColor:"#fbbf24",borderRadius:5}]},NL);
+mk("c10","scatter",{datasets:[{data:D.scatter.map(p=>({x:p[0],y:p[1]})),backgroundColor:"rgba(34,211,160,.6)",pointRadius:3}]},{...NL,scales:{x:{title:{display:true,text:"Watts"}},y:{title:{display:true,text:"kWh"}}}})}
+function iot(){const io=R.filter(x=>x.s=="iot");
+mk("c11","line",{labels:io.map(x=>new Date(x.t).toLocaleDateString()),datasets:[{label:"Power (W)",data:io.map(x=>x.w),borderColor:"#22d3a0",tension:.3,pointRadius:2},{label:"Voltage (V)",data:io.map(x=>x.v),borderColor:"#fbbf24",tension:.3,pointRadius:2,hidden:true}]});
+const l=io[io.length-1];$("dev").innerHTML=l?`<li>Appliance: <b>${l.a}</b></li><li>Voltage: <b>${l.v} V</b></li><li>Current: <b>${l.c} A</b></li><li>Power: <b>${l.w} W</b></li><li>Energy: <b>${l.e} kWh</b></li>`:"<li>No IoT readings yet.</li>"}
+$("sim").onclick=()=>{const w=+(60+Math.random()*900).toFixed(1),v=+(225+Math.random()*10).toFixed(1);R.push({s:"iot",a:"Smart meter",w,v,c:+(w/v).toFixed(3),e:+(w/1000/60).toFixed(3),t:new Date().toISOString()});store();iot();toast("Simulated reading added")};
+function table(){const q=$("q").value.toLowerCase(),s=$("sf").value,r=R.filter(x=>(s=="all"||x.s==s)&&x.a.toLowerCase().includes(q)).reverse();
+$("cnt").textContent=`${r.length} of ${R.length} shown`;$("tb").innerHTML=r.map(x=>`<tr><td><span class="pill ${x.s}">${x.s}</span></td><td>${x.a}</td><td>${x.w}</td><td>${x.e} kWh</td><td>${new Date(x.t).toLocaleString()}</td></tr>`).join("")}
+$("q").oninput=table;$("sf").onchange=table;
+$("reset").onclick=()=>{R=D.seed.map(x=>({...x}));store();show(cur);toast("Demo data restored")};
+/* ===== EXTENSIONS: new tabs ===== */
+const S=Object.assign({rate:7,area:500,s1:100,r1:4,s2:100,r2:6.5,r3:8,fx:50,tx:9},(()=>{try{return JSON.parse(localStorage.getItem("aebS"))}catch(e){return null}})()||{});RATE=S.rate;
+const sv=()=>{try{localStorage.setItem("aebS",JSON.stringify(S))}catch(e){}};
+const nv=i=>+$(i).value,fm=n=>"₹"+Math.round(n).toLocaleString("en-IN"),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,st=(i,t)=>$(i).textContent=t,wire=(ids,fn)=>ids.forEach(i=>$(i).oninput=fn);
+const sec=(i,h)=>{const s=document.createElement("section");s.className="tab";s.id="t"+i;s.innerHTML=h;document.querySelector("footer").before(s)};
+const L=(id,l,v,a="")=>`<label>${l}<input id="${id}" type="number" value="${v}" ${a}></label>`;
+const K=(l,id,c="")=>`<div class="card k ${c}"><small>${l}</small><b id="${id}"></b></div>`;
+const C=(t,s,id,h=280)=>`<div class="card"><h2>${t}</h2><h3>${s}</h3><div class="ch" style="height:${h}px"><canvas id="${id}"></canvas></div></div>`;
+const TB=(h,id)=>`<div class="card"><div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody id="${id}"></tbody></table></div></div>`;
+const MK=Object.keys(D.mon),MV=MK.map(k=>D.mon[k]),LAST=new Date(D.seed[D.seed.length-1].t),LK=LAST.toISOString().slice(0,7),FM=MK.filter(m=>m!=LK);
+const dim=m=>m==LK?LAST.getDate():new Date(+m.slice(0,4),+m.slice(5),0).getDate(),NM=MK.reduce((s,m)=>s+dim(m),0)/30.4;
+const PR=[2.2,2,1.9,1.9,2,2.6,4,5.5,5.8,5.5,5.2,5,5,5,5.2,5.5,6.2,7,7.5,7,6,4.5,3.2,2.5].map(x=>x/108.2);
+const G=[];MK.forEach(m=>{const n=dim(m);for(let d=1;d<=n;d++){const ds=m+"-"+String(d).padStart(2,"0"),dow=new Date(ds+"T12:00:00").getDay(),dk=D.mon[m]/n*(dow%6==0?.85:1.04);for(let h=0;h<24;h++)G.push({ds,m,dow,h,kw:dk*PR[h]*(.88+.24*Math.abs(Math.sin(d*12.9+h*78.2)))})}});
+const hs=g=>[...Array(24)].map((_,h)=>avg(g.filter(r=>r.h==h).map(r=>r.kw)));
+const daily=g=>{const m={};g.forEach(r=>(m[r.ds]=m[r.ds]||{ds:r.ds,s:0,dow:r.dow,m:r.m}).s+=r.kw);return Object.values(m)};
+const col=t=>`hsl(${240-240*Math.min(1,Math.max(0,t))},75%,50%)`,HL=[...Array(24)].map((_,h)=>h+":00");
+const bill=k=>{const a=Math.min(k,S.s1),b=Math.min(Math.max(k-S.s1,0),S.s2),c=Math.max(k-S.s1-S.s2,0),e=a*S.r1+b*S.r2+c*S.r3,t=(e+S.fx)*S.tx/100;return{e,fx:S.fx,t,tot:e+S.fx+t}};
+
+/* --- 6 Advanced charts --- */
+const F={ty:"kW",dy:"all",mo:"all"},AT=["Load Curve","Summary Chart","Heat Map","Time Series","Calendar Chart","Demand Duration","Scatter Plot","Surface Plot"];let ai=0;
+const fg=()=>G.filter(r=>(F.dy=="all"||(F.dy=="wd")==(r.dow%6!=0))&&(F.mo=="all"||r.m==F.mo));
+sec(6,`<div class="card" style="margin-bottom:16px"><div class="tb"><label style="margin:0;flex:1">Data type<select id="fty"><option>kW</option><option>kWh</option></select></label><label style="margin:0;flex:1">Days<select id="fdy"><option value="all">All days</option><option value="wd">Weekdays</option><option value="we">Weekends</option></select></label><label style="margin:0;flex:1">Month<select id="fmo"><option value="all">All months</option>${MK.map(m=>`<option>${m}</option>`).join("")}</select></label><button class="p" id="fap" style="align-self:end;margin:0">Apply filters</button></div><nav id="ab" style="margin:12px 0 0"></nav></div><div class="card"><h2 id="at"></h2><p class="muted">Demand is modelled hourly from the dataset's monthly energy totals.</p><div class="ch" style="height:380px"><canvas id="ca"></canvas></div><div id="cd" class="tw"></div><div id="sw"><canvas id="cs" width="900" height="420" style="width:100%"></canvas><label>Rotate view<input id="rot" type="range" min="0" max="360" value="40"></label></div></div>`);
+function adv(){const g=fg(),u=F.ty,H=hs(g),dd=daily(g);$("ab").innerHTML=AT.map((t,i)=>`<button data-j="${i}" class="${i==ai?"on":""}">${t}</button>`).join("");st("at",AT[ai]+" ("+u+")");
+const sh=(a,b,c)=>{$("ca").parentNode.style.display=a?"block":"none";$("cd").style.display=b?"block":"none";$("sw").style.display=c?"block":"none"};
+if(!g.length){sh(0,1,0);$("cd").innerHTML="<p class=muted>No data for this filter.</p>";return}
+if(ai==0){sh(1,0,0);mk("ca","line",{labels:HL,datasets:[{label:"Average "+u,data:H,borderColor:"#22d3a0",tension:.35,fill:true,backgroundColor:"rgba(34,211,160,.12)"},{label:"Peak "+u,data:HL.map((_,h)=>Math.max(...g.filter(r=>r.h==h).map(r=>r.kw))),borderColor:"#f87171",tension:.35}]})}
+else if(ai==1){sh(1,0,0);const ms=MK.filter(m=>g.some(r=>r.m==m));mk("ca","bar",{labels:ms,datasets:[{label:"Average "+u,data:ms.map(m=>avg(g.filter(r=>r.m==m).map(r=>r.kw))),backgroundColor:"#6c8cff",borderRadius:5},{label:"Peak "+u,data:ms.map(m=>Math.max(...g.filter(r=>r.m==m).map(r=>r.kw))),backgroundColor:"#f87171",borderRadius:5}]})}
+else if(ai==2){sh(0,1,0);const mx=Math.max(...g.map(r=>r.kw)),ix={};dd.forEach((d,i)=>ix[d.ds]=i);$("cd").innerHTML=`<canvas id="hm" width="${dd.length*4}" height="288"></canvas><p class="muted">Rows: hour 0–23 (top to bottom). Columns: days. Red = high demand.</p>`;const x=$("hm").getContext("2d");g.forEach(r=>{x.fillStyle=col(r.kw/mx);x.fillRect(ix[r.ds]*4,r.h*12,4,12)})}
+else if(ai==3){sh(1,0,0);mk("ca","line",{labels:dd.map(d=>d.ds),datasets:[{label:u=="kW"?"Average kW per day":"kWh per day",data:dd.map(d=>u=="kW"?d.s/24:d.s),borderColor:"#6c8cff",pointRadius:0,tension:.2}]})}
+else if(ai==4){sh(0,1,0);const mx=Math.max(...dd.map(d=>d.s));$("cd").innerHTML=MK.filter(m=>dd.some(d=>d.m==m)).map(m=>`<p class="muted" style="margin:10px 0 4px">${m}</p><div style="display:flex;flex-wrap:wrap;gap:4px">${dd.filter(d=>d.m==m).map(d=>`<div title="${d.ds}: ${d.s.toFixed(1)} kWh" style="width:28px;height:28px;border-radius:5px;background:${col(d.s/mx)};font-size:10px;display:flex;align-items:center;justify-content:center;color:#fff">${+d.ds.slice(8)}</div>`).join("")}</div>`).join("")}
+else if(ai==5){sh(1,0,0);const s=g.map(r=>r.kw).sort((a,b)=>b-a);mk("ca","line",{labels:[...Array(100)].map((_,i)=>i+"%"),datasets:[{label:"Demand ("+u+") sorted high to low",data:[...Array(100)].map((_,i)=>s[Math.floor(i*s.length/100)]),borderColor:"#fbbf24",fill:true,backgroundColor:"rgba(251,191,36,.12)",pointRadius:0}]})}
+else if(ai==6){sh(1,0,0);mk("ca","scatter",{datasets:[{label:"Hour vs "+u,data:g.filter((_,i)=>i%3==0).map(r=>({x:r.h+Math.sin(r.kw*100)*.3,y:r.kw})),backgroundColor:"rgba(34,211,160,.5)",pointRadius:2}]},{scales:{x:{title:{display:true,text:"Hour of day"}},y:{title:{display:true,text:u}}}})}
+else{sh(0,0,1);surf(g)}}
+function surf(g){const x=$("cs").getContext("2d"),W=900,Hh=420,dd=daily(g),nx=Math.min(60,dd.length),M={};g.forEach(r=>M[r.ds+r.h]=r.kw);x.clearRect(0,0,W,Hh);if(nx<2)return;
+const Z=[...Array(nx)].map((_,i)=>{const d=dd[Math.floor(i*dd.length/nx)].ds;return HL.map((_,h)=>M[d+h]||0)}),mx=Math.max(...Z.flat(),1),a=nv("rot")*Math.PI/180,q=[];
+for(let i=0;i<nx-1;i++)for(let j=0;j<23;j++){const p=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([u,w])=>{const X=u/(nx-1)-.5,Y=w/23-.5,z=Z[u][w]/mx,ry=X*Math.sin(a)+Y*Math.cos(a);return[W/2+(X*Math.cos(a)-Y*Math.sin(a))*W*.55,Hh*.68+ry*Hh*.34-z*Hh*.5,ry]});q.push({p,d:(p[0][2]+p[2][2])/2,z:(Z[i][j]+Z[i+1][j+1])/2/mx})}
+q.sort((m,n)=>m.d-n.d).forEach(k=>{x.beginPath();k.p.forEach((t,n)=>n?x.lineTo(t[0],t[1]):x.moveTo(t[0],t[1]));x.closePath();x.fillStyle=col(k.z);x.fill();x.strokeStyle="rgba(0,0,0,.18)";x.stroke()});
+x.fillStyle="#8b97b8";x.font="13px sans-serif";x.fillText("Days × hour of day × demand (peak "+mx.toFixed(1)+" kW). Use the slider to rotate.",10,18)}
+$("fap").onclick=()=>{F.ty=$("fty").value;F.dy=$("fdy").value;F.mo=$("fmo").value;adv();toast("Filters applied")};
+$("ab").onclick=e=>{if(e.target.dataset.j!=null){ai=+e.target.dataset.j;adv()}};$("rot").oninput=()=>surf(fg());
+
+/* --- 7 Monthly analysis --- */
+sec(7,`<div class="card" style="margin-bottom:16px"><h2>Energy usage — last 3 full months</h2><h3 id="m3"></h3><svg id="iso" viewBox="0 0 520 250" style="width:100%;max-height:300px"></svg></div><div class="g g2">${C("Monthly energy","kWh per month (last bar is a partial month)","cm")}${TB(["Month","kWh","Cost","Change"],"mt")}</div>`);
+function monthly(){const l3=FM.slice(-3),mx=Math.max(...l3.map(m=>D.mon[m]));st("m3",l3.map(m=>m+": "+Math.round(D.mon[m]).toLocaleString()+" kWh").join(" · "));
+$("iso").innerHTML=l3.map((m,i)=>{const h=D.mon[m]/mx*150,x=50+i*160,t=210-h;return `<polygon points="${x},${t} ${x+50},${t-20} ${x+100},${t} ${x+50},${t+20}" fill="#eaf1ff"/><polygon points="${x},${t} ${x+50},${t+20} ${x+50},230 ${x},210" fill="#b9d3ff"/><polygon points="${x+50},${t+20} ${x+100},${t} ${x+100},210 ${x+50},230" fill="#6ea6ff"/><text x="${x+50}" y="${t-40}" fill="#8bb4ff" text-anchor="middle" font-size="14">${m}</text><text x="${x+50}" y="${t-24}" fill="#8b97b8" text-anchor="middle" font-size="12">${Math.round(D.mon[m]).toLocaleString()} kWh</text>`}).join("");
+mk("cm","bar",{labels:MK,datasets:[{data:MV,backgroundColor:MK.map(m=>m==LK?"#475377":"#22d3a0"),borderRadius:6}]},{plugins:{legend:{display:false}}});
+$("mt").innerHTML=MK.map((m,i)=>{const c=i?(MV[i]/MV[i-1]-1)*100:0;return `<tr><td>${m}${m==LK?" (partial)":""}</td><td>${Math.round(MV[i]).toLocaleString()}</td><td>${fm(MV[i]*RATE)}</td><td style="color:${c>0?"#f87171":"#22d3a0"}">${i?(c>0?"+":"")+c.toFixed(1)+"%":"—"}</td></tr>`}).join("")}
+
+/* --- 8 Electricity bills --- */
+sec(8,`<div class="g g4">${K("Last full-month bill","bk1")}${K("Average monthly bill","bk2","w")}${K("Projected next bill","bk3","b")}${K("Bill for your saved readings","bk4","b")}</div><div class="g g21">${C("Monthly bill breakdown","Slab tariff + fixed charge + tax","cb",330)}<div class="card"><h2>Tariff settings</h2><h3>Editable slab tariff (₹ per unit)</h3>${L("s1","Slab 1 units",S.s1)}${L("r1","Slab 1 rate",S.r1,'step="0.1"')}${L("s2","Slab 2 units",S.s2)}${L("r2","Slab 2 rate",S.r2,'step="0.1"')}${L("r3","Rate above slab 2",S.r3,'step="0.1"')}${L("fx","Fixed charge (₹)",S.fx)}${L("tx","Tax %",S.tx)}</div></div>${TB(["Month","kWh","Energy","Fixed","Tax","Total"],"bt")}`);
+function billing(){["s1","r1","s2","r2","r3","fx","tx"].forEach(k=>S[k]=nv(k)||0);sv();const bs=FM.map(m=>bill(D.mon[m])),l3=bs.slice(-3);
+mk("cb","bar",{labels:FM,datasets:[{label:"Energy charges",data:bs.map(b=>b.e),backgroundColor:"#22d3a0"},{label:"Fixed",data:bs.map(b=>b.fx),backgroundColor:"#fbbf24"},{label:"Tax",data:bs.map(b=>b.t),backgroundColor:"#6c8cff"}]},{scales:{x:{stacked:true},y:{stacked:true}}});
+st("bk1",fm(bs[bs.length-1].tot));st("bk2",fm(avg(bs.map(b=>b.tot))));st("bk3",fm(avg(l3.map(b=>b.tot))));st("bk4",fm(bill(sum(R)).tot));
+$("bt").innerHTML=FM.map((m,i)=>`<tr><td>${m}</td><td>${Math.round(D.mon[m]).toLocaleString()}</td><td>${fm(bs[i].e)}</td><td>${fm(bs[i].fx)}</td><td>${fm(bs[i].t)}</td><td><b>${fm(bs[i].tot)}</b></td></tr>`).join("")}
+wire(["s1","r1","s2","r2","r3","fx","tx"],billing);
+
+/* --- 9 Energy saving --- */
+sec(9,`<div class="g g4">${K("kWh saved / month","ss1")}${K("Savings / month","ss2","w")}${K("Savings / year","ss3","b")}${K("CO₂ avoided / year","ss4","b")}</div><div class="g g21">${C("Before vs after","Monthly kWh by appliance","cs1",340)}<div class="card"><h2>Saving simulator</h2><h3>Apply to</h3><select id="sa"><option>All</option>${D.apps.map(a=>`<option>${a[0]}</option>`).join("")}</select><label>Reduce usage by <b id="srv">15</b>%<input id="sr" type="range" min="0" max="60" value="15"></label><label>Efficiency upgrade <b id="sev">25</b>%<input id="se" type="range" min="0" max="60" value="25"></label><p class="muted">CO₂ uses 0.82 kg/kWh (assumed grid factor).</p><ul id="stips"></ul></div></div>`);
+function saving(){const ap=$("sa").value,r=nv("sr")/100,e=nv("se")/100;st("srv",nv("sr"));st("sev",nv("se"));const rows=D.apps.map(a=>{const m=a[1]/NM;return[a[0],m,ap=="All"||ap==a[0]?m*(1-r)*(1-e):m]}),sd=rows.reduce((s,x)=>s+x[1]-x[2],0);
+st("ss1",sd.toFixed(1));st("ss2",fm(sd*RATE));st("ss3",fm(sd*RATE*12));st("ss4",Math.round(sd*12*.82).toLocaleString()+" kg");
+mk("cs1","bar",{labels:rows.map(x=>x[0]),datasets:[{label:"Before",data:rows.map(x=>x[1]),backgroundColor:"#6c8cff",borderRadius:4},{label:"After",data:rows.map(x=>x[2]),backgroundColor:"#22d3a0",borderRadius:4}]},{indexAxis:"y"});
+$("stips").innerHTML=rows.slice(0,3).map(x=>`<li><b>${x[0]}</b> uses ${x[1].toFixed(0)} kWh/month. A 10% cut saves ${fm(x[1]*.1*RATE)}/month.</li>`).join("")+"<li>Shift flexible loads away from the 17–21h peak.</li>"}
+wire(["sr","se"],saving);$("sa").onchange=saving;
+
+/* --- 10 Energy storage --- */
+sec(10,`<div class="g g4">${K("Peak reduction","st1")}${K("Savings / day","st2","w")}${K("Savings / year","st3","b")}${K("Payback","st4","b")}</div><div class="g g2">${C("Load with and without battery","Average day, kW","xl")}${C("Battery state of charge","kWh stored","xs")}</div><div class="card"><h2>Battery settings</h2><h3>Charges 00–06h, discharges in the peak window. Peak rate = 1.4× and off-peak = 0.7× your rate (assumed).</h3><div class="g g4" style="margin:0">${L("tc","Capacity (kWh)",200)}${L("tp","Power (kW)",50)}${L("td","Depth of discharge %",80)}${L("te","Efficiency %",90)}${L("ta","Peak start (h)",17)}${L("tb","Peak end (h)",22)}${L("tk","Cost per kWh (₹)",20000)}</div></div>`);
+function stor(){const cap=nv("tc"),pw=nv("tp"),ef=nv("te")/100,a=nv("ta"),b=nv("tb"),use=cap*nv("td")/100,base=hs(G);let soc=0,sh=0;const out=[],ss=[];
+for(let h=0;h<24;h++){let l=base[h];if(h<6){const c=Math.min(pw,(use-soc)/ef);soc+=c*ef;l+=c}else if(h>=a&&h<b){const d=Math.min(pw,soc,base[h]);soc-=d;l-=d;sh+=d}out.push(l);ss.push(soc)}
+const day=sh*RATE*1.4-sh/ef*RATE*.7;st("st1",(Math.max(...base)-Math.max(...out)).toFixed(1)+" kW");st("st2",fm(day));st("st3",fm(day*365));st("st4",day>0?(cap*nv("tk")/(day*365)).toFixed(1)+" yrs":"n/a");
+mk("xl","line",{labels:HL,datasets:[{label:"Without battery",data:base,borderColor:"#f87171",tension:.3},{label:"With battery",data:out,borderColor:"#22d3a0",tension:.3}]});mk("xs","bar",{labels:HL,datasets:[{label:"SoC (kWh)",data:ss,backgroundColor:"#6c8cff",borderRadius:4}]})}
+wire(["tc","tp","td","te","ta","tb","tk"],stor);
+
+/* --- 11 Solar --- */
+const SF=[.95,1.05,1.1,1.05,1,.8,.7,.75,.85,.9,.9,.9];
+sec(11,`<div class="g g4">${K("Annual generation","so1")}${K("Savings / year","so2","w")}${K("System cost","so3","b")}${K("Payback","so4","b")}</div><div class="g g21">${C("Solar generation vs consumption","kWh per month","xg",330)}<div class="card"><h2>Solar system</h2><h3>Adjust to size your plant</h3>${L("ok","System size (kW)",50)}${L("os","Peak sun hours / day",5.2,'step="0.1"')}${L("op","Performance ratio %",78)}${L("oc","Cost per kW (₹)",55000)}<p class="muted">Monthly factors model seasonal sunshine (assumed). CO₂ avoided: <b id="so5"></b></p></div></div>`);
+function solar(){const kw=nv("ok"),p=kw*nv("os")*nv("op")/100,gen=m=>p*SF[+m.slice(5)-1]*dim(m),yr=SF.reduce((s,f)=>s+p*f*30.4,0);
+mk("xg","bar",{labels:MK,datasets:[{label:"Consumption",data:MV,backgroundColor:"#6c8cff",borderRadius:4},{label:"Solar generation",data:MK.map(gen),backgroundColor:"#fbbf24",borderRadius:4}]});
+st("so1",Math.round(yr).toLocaleString()+" kWh");st("so2",fm(yr*RATE));st("so3",fm(kw*nv("oc")));st("so4",yr>0?(kw*nv("oc")/(yr*RATE)).toFixed(1)+" yrs":"n/a");st("so5",(yr*.82/1000).toFixed(1)+" t / year")}
+wire(["ok","os","op","oc"],solar);
+
+/* --- 12 Building & industry --- */
+sec(12,`<div class="g g4">${K("Energy intensity","bd1")}${K("Peak demand","bd2","w")}${K("Load factor","bd3","b")}${K("Base load","bd4","b")}</div><div class="g g3">${C("Load by appliance","Share of energy","bg1")}${C("Weekday vs weekend","Average kW by hour","bg2")}${C("","","bg3")}</div><div class="card"><div class="tb" style="margin:0"><label style="margin:0;flex:1">Facility type<select id="bm"><option>Building</option><option>Industry</option></select></label>${L("ba","Floor area (m²)",S.area)}<p class="muted" id="brt" style="flex:1;align-self:end"></p></div></div>`);
+function build(){S.area=nv("ba")||1;sv();const ind=$("bm").value=="Industry",wd=hs(G.filter(r=>r.dow%6)),we=hs(G.filter(r=>!(r.dow%6))),all=G.map(r=>r.kw),pk=Math.max(...all),av=avg(all),eui=avg(FM.map(m=>D.mon[m]))/S.area,H=hs(G);
+st("bd1",eui.toFixed(1)+" kWh/m²/mo");st("bd2",pk.toFixed(0)+" kW");st("bd3",(av/pk*100).toFixed(0)+"%");st("bd4",Math.min(...H).toFixed(0)+" kW");st("brt","Rating: "+(eui<8?"Excellent":eui<15?"Good":eui<25?"Average":"High consumption")+" (thresholds assumed)");
+mk("bg1","doughnut",{labels:D.apps.map(a=>a[0]),datasets:[{data:D.apps.map(a=>a[1]),backgroundColor:PAL,borderWidth:0}]},{plugins:{legend:{display:false}}});
+mk("bg2","line",{labels:HL,datasets:[{label:"Weekday",data:wd,borderColor:"#22d3a0",tension:.3},{label:"Weekend",data:we,borderColor:"#fbbf24",tension:.3}]});
+const sums=(a,b)=>H.reduce((s,x,h)=>s+(a<b?(h>=a&&h<b):(h>=a||h<b)?x:0),0),lab=ind?["Shift A 06–14","Shift B 14–22","Shift C 22–06"]:["Occupied 08–18","Unoccupied"],dat=ind?[sums(6,14),sums(14,22),sums(22,6)]:[sums(8,18),sums(18,8)];
+$("bg3").closest(".card").querySelector("h2").textContent=ind?"Energy by shift":"Occupied vs unoccupied";mk("bg3","doughnut",{labels:lab,datasets:[{data:dat,backgroundColor:["#6c8cff","#22d3a0","#fbbf24"],borderWidth:0}]})}
+wire(["ba"],build);$("bm").onchange=build;
+
+/* --- 13 AI insights --- */
+sec(13,`<div class="g g4">${K("Forecast next 30 days","ak1")}${K("Forecast cost","ak2","w")}${K("Trend","ak3","b")}${K("Anomalous days","ak4","b")}</div><div class="g g21">${C("Demand forecast","Last 60 days + next 30 days (kWh/day)","xf",330)}<div class="card"><h2>AI insights</h2><ul id="ii"></ul></div></div>${TB(["Anomalous day","kWh","vs average"],"an")}`);
+function fcast(dy){const L_=dy.slice(-60),n=L_.length,xm=(n-1)/2,ym=avg(L_.map(d=>d.s)),mu=avg(dy.map(d=>d.s));let nu=0,de=0;L_.forEach((d,i)=>{nu+=(i-xm)*(d.s-ym);de+=(i-xm)**2});const b=nu/de,fac=[...Array(7)].map((_,w)=>avg(dy.filter(d=>d.dow==w).map(d=>d.s))/mu),t0=new Date(L_[n-1].ds+"T12:00:00");return{L_,b,out:[...Array(30)].map((_,i)=>{const d=new Date(+t0+(i+1)*864e5);return{ds:d.toISOString().slice(5,10),v:Math.max(0,(ym+b*(n+i-xm))*fac[d.getDay()])}})}}
+function insights(){const dy=daily(G),s=dy.map(d=>d.s),mu=avg(s),sd=Math.sqrt(avg(s.map(x=>(x-mu)**2))),an=dy.filter(d=>Math.abs(d.s-mu)>2*sd),H=hs(G),f=fcast(dy),wk=avg(dy.filter(d=>!(d.dow%6)).map(d=>d.s)),wd=avg(dy.filter(d=>d.dow%6).map(d=>d.s)),tot=D.apps.reduce((a,x)=>a+x[1],0),m1=MV[FM.length-1],m0=MV[FM.length-2];
+return{dy,mu,sd,an,f,list:[`Peak demand hour is ${H.indexOf(Math.max(...H))}:00 (${Math.max(...H).toFixed(0)} kW average).`,`${D.apps[0][0]} drives ${(D.apps[0][1]/tot*100).toFixed(0)}% of all dataset energy.`,`Weekend days use ${Math.abs((1-wk/wd)*100).toFixed(0)}% ${wk<wd?"less":"more"} energy than weekdays.`,`Last full month ${m1>m0?"rose":"fell"} ${Math.abs((m1/m0-1)*100).toFixed(1)}% vs the month before.`,`${an.length} day(s) deviate more than 2 standard deviations from normal.`,`Forecast: ${f.b>0?"usage is trending up":"usage is trending down"} by ${Math.abs(f.b).toFixed(2)} kWh per day.`]}}
+function insight(){const I=insights(),fc=I.f.out.reduce((s,x)=>s+x.v,0),L_=I.f.L_;mk("xf","line",{labels:[...L_.map(d=>d.ds.slice(5)),...I.f.out.map(x=>x.ds)],datasets:[{label:"Actual",data:[...L_.map(d=>d.s),...I.f.out.map(()=>null)],borderColor:"#22d3a0",pointRadius:0,tension:.2},{label:"Forecast",data:[...L_.map((_,i)=>i==L_.length-1?L_[i].s:null),...I.f.out.map(x=>x.v)],borderColor:"#fbbf24",borderDash:[6,4],pointRadius:0,tension:.2}]});
+st("ak1",Math.round(fc).toLocaleString()+" kWh");st("ak2",fm(fc*RATE));st("ak3",(I.f.b>0?"▲ ":"▼ ")+Math.abs(I.f.b).toFixed(2)+" kWh/day");st("ak4",I.an.length);
+$("ii").innerHTML=I.list.map(x=>`<li>${x}</li>`).join("");$("an").innerHTML=I.an.length?I.an.map(d=>`<tr><td>${d.ds}</td><td>${d.s.toFixed(1)}</td><td>${((d.s/I.mu-1)*100).toFixed(0)}%</td></tr>`).join(""):"<tr><td colspan=3>No anomalies found</td></tr>"}
+
+/* --- 14 Reports & print --- */
+sec(14,`<div class="card"><div class="tb noprint"><select id="rp" style="width:200px"><option value="all">All data</option>${MK.map(m=>`<option>${m}</option>`).join("")}</select><button class="p" id="rpr" style="margin:0">🖨 Print report</button><button class="gh" id="rcp">Copy CSV</button></div><h2>AI Energy Brain — Energy Report</h2><h3 id="rd"></h3><div class="tw"><table><tbody id="rb"></tbody></table></div><h3 style="margin-top:16px">Insights</h3><ul id="ri"></ul><textarea id="rcsv" style="display:none;width:100%;height:120px;margin-top:12px;background:#0e1527;color:#e6ebf8"></textarea></div>`);
+let CSV="";
+function report(){const p=$("rp").value,g=p=="all"?G:G.filter(r=>r.m==p),tot=g.reduce((s,r)=>s+r.kw,0),pk=Math.max(...g.map(r=>r.kw)),av=avg(g.map(r=>r.kw)),bl=p=="all"?MK.reduce((s,m)=>s+bill(D.mon[m]).tot,0):bill(tot).tot,
+rows=[["Period",p=="all"?MK[0]+" to "+MK[MK.length-1]:p],["Total energy",tot.toFixed(1)+" kWh"],["Energy cost @ ₹"+RATE+"/unit",fm(tot*RATE)],["Slab-tariff bill",fm(bl)],["Peak demand",pk.toFixed(1)+" kW"],["Average demand",av.toFixed(1)+" kW"],["Load factor",(av/pk*100).toFixed(0)+"%"],["Top appliance",D.apps[0][0]],["Your saved readings",R.length+" entries, "+f3(sum(R))+" kWh"]];
+st("rd","Generated "+new Date().toLocaleString());$("rb").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("");$("ri").innerHTML=insights().list.map(x=>`<li>${x}</li>`).join("");
+CSV=rows.map(r=>r.join(",")).join("\n")+"\n\nMonth,kWh,Cost,Bill\n"+MK.map((m,i)=>[m,MV[i].toFixed(1),(MV[i]*RATE).toFixed(0),bill(MV[i]).tot.toFixed(0)].join(",")).join("\n")}
+$("rp").onchange=report;$("rpr").onclick=()=>{try{window.print()}catch(e){toast("Printing is blocked here. Use Ctrl+P.")}};
+$("rcp").onclick=()=>{const t=$("rcsv");t.style.display="block";t.value=CSV;t.select();(navigator.clipboard?navigator.clipboard.writeText(CSV):Promise.reject()).then(()=>toast("CSV copied"),()=>{try{document.execCommand("copy");toast("CSV copied")}catch(e){toast("Select and copy the text below")}})};
+
+/* --- 15 Settings --- */
+sec(15,`<div class="g g2"><div class="card"><h2>Settings</h2><h3>Applied across the whole app</h3>${L("gr","Electricity rate (₹ per unit)",S.rate,'step="0.1"')}${L("ga","Floor area (m²)",S.area)}<button class="p" id="gs">Save settings</button></div><div class="card"><h2>Data</h2><h3>Manage saved readings</h3><button class="gh" id="gc">Clear my saved readings</button> <button class="gh" id="gd">Restore all defaults</button></div></div>`);
+$("gs").onclick=()=>{S.rate=nv("gr")>0?nv("gr"):7;S.area=nv("ga")>0?nv("ga"):500;RATE=S.rate;sv();$("ba").value=S.area;toast("Settings saved. Rate applied everywhere.")};
+$("gc").onclick=()=>{R=[];store();toast("Saved readings cleared")};
+$("gd").onclick=()=>{Object.assign(S,{rate:7,area:500,s1:100,r1:4,s2:100,r2:6.5,r3:8,fx:50,tx:9});RATE=7;sv();["s1","r1","s2","r2","r3","fx","tx"].forEach(k=>$(k).value=S[k]);$("gr").value=7;$("ga").value=500;$("ba").value=500;R=D.seed.map(x=>({...x}));store();toast("Defaults restored")};
+
+prev();show(0);
+</script></body></html>

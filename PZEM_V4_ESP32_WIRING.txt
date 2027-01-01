@@ -1,0 +1,42 @@
+PZEM-004T-100A V4.0 — ESP32 DevKit V1 wiring notes
+
+This archive does not contain a file named esp_energy_brain.info. The existing
+firmware is iot/esp32_energy_brain.ino; that sketch has been annotated for the
+PZEM-004T-100A V4.0.
+
+LOW-VOLTAGE CONNECTIONS
+PZEM white 4-pin header is marked (as seen in your photo): VCC, RX, TX, GND.
+
+PZEM VCC  -> regulated +5 V
+PZEM GND  -> ESP32 GND and 74AHCT125 GND
+PZEM TX   -> 10 kΩ series -> ESP32 GPIO16 (RX2)
+ESP32 GPIO16 -> 20 kΩ -> GND
+ESP32 GPIO17 (TX2) -> 74AHCT125 A input
+74AHCT125 Y output -> PZEM RX
+74AHCT125 VCC -> +5 V
+74AHCT125 GND -> GND
+74AHCT125 /OE (active-low enable) -> GND
+Place a 0.1 uF capacitor directly across the 74AHCT125 VCC/GND pins.
+
+The divider is for PZEM TX -> ESP32 RX. The 74AHCT125 is for ESP32 TX ->
+PZEM RX. Do not reverse these paths. ESP32 GPIO pins are not 5 V tolerant.
+
+SOFTWARE
+The sketch uses PZEM004Tv30 with HardwareSerial(2), RX=GPIO16 and TX=GPIO17.
+PZEM V4.0 is protocol-compatible with V3.0 for this library interface, so no
+different UART pins or V4-specific library constructor are required.
+
+CT / AC SIDE — SAFETY CRITICAL
+The two CT secondary leads connect to the PZEM board's dedicated CT input pair
+on the screw terminal block. Your photo does not make the tiny terminal labels
+fully legible; verify the CT pair against the exact V4.0 terminal diagram before
+tightening. Do not put CT leads into L/N terminals.
+Pass ONLY ONE insulated conductor (normally the load's live conductor) through
+the CT aperture. Never pass live and neutral together. Close the CT latch fully.
+The CT is not connected to ESP32.
+
+The PZEM's L and N measurement terminals are connected into the AC circuit
+exactly as shown in the manufacturer's V4.0 diagram. The terminal block carries
+lethal mains voltage. Do not wire or test the AC side yourself; have a qualified
+electrician install it in a suitable insulated enclosure with correct protection.
+Disconnect mains before any installation or adjustment.

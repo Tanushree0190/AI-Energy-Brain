@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Energy Brain</title>
+<link rel="stylesheet" href="/src/style.css">
+</head><body><main>
+<div id="offline" class="banner bad" style="display:none">⚠ Cannot reach the backend. Start it in a second terminal: <code>cd backend &amp;&amp; npm install &amp;&amp; npm run dev</code></div>
+<header><div><small>SMART BUILDING MANAGEMENT</small><h1>⚡ AI Energy Brain</h1><p>Monitor energy, costs and smart insights.</p></div><button class="gh" id="reset">↺ Reset demo data</button></header>
+<nav id="nav"></nav>
+
+<section class="tab" id="t0">
+<div class="g g4"><div class="card k"><small>Total recorded energy</small><b id="k1"></b></div><div class="card k w"><small id="rl">Estimated cost</small><b id="k2"></b></div><div class="card k b"><small>Manual usage</small><b id="k3"></b></div><div class="card k b"><small>IoT usage</small><b id="k4"></b></div></div>
+<div class="g g21"><div class="card"><h2>Cumulative energy</h2><h3>Running total of readings</h3><div class="ch"><canvas id="c1"></canvas></div></div><div class="card"><h2>Source split</h2><h3>Manual vs IoT</h3><div class="ch"><canvas id="c2"></canvas></div></div></div>
+<div class="g g2"><div class="card"><h2>Energy by appliance</h2><h3>From your readings</h3><div class="ch"><canvas id="c3"></canvas></div></div><div class="card"><h2>Energy recommendations</h2><h3>Rule-based tips</h3><ul id="tips"></ul></div></div>
+</section>
+
+<section class="tab" id="t1"><div class="g g2">
+<div class="card"><h2>Manual appliance entry</h2><h3>kWh = watts × hours × days ÷ 1000 · saved to the backend and used by every chart</h3>
+<label>Appliance<input id="fa" value="Fan"></label><label>Power (watts)<input id="fw" type="number" min="0.1" value="75"></label><label>Hours per day<input id="fh" type="number" step="0.1" min="0.1" max="24" value="8"></label><label>Number of days<input id="fd" type="number" min="1" value="1"></label><label>Date of last day (optional)<input id="fdt" type="date"></label><button class="p" id="save">Save reading</button></div>
+<div class="card"><h2>Live preview</h2><h3>Calculated before saving</h3><div class="res"><small class="muted">Estimated energy</small><div class="big" id="pv"></div><div id="pc"></div></div><div class="ch" style="height:200px;margin-top:14px"><canvas id="c4"></canvas></div></div></div></section>
+
+<section class="tab" id="t2"><div class="g g2">
+<div class="card"><h2>🤖 AI Energy Consumption Prediction</h2><h3>Estimate usage for any appliance</h3>
+<label>Appliance power (watts)<input id="pw" type="number" min="0.1" value="100"></label><label>Usage hours per day<input id="ph" type="number" step="0.1" min="0.1" max="24" value="5"></label><label>Number of days<input id="pd" type="number" min="1" value="30"></label><button class="p" id="pr">Predict Energy Usage</button>
+<p class="muted">Calculated by the backend using the trained Random Forest model (ai-model/energy_model.pkl). If Python is not available it falls back to watts × hours × days ÷ 1000 and tells you.</p></div>
+<div class="card"><h2>Prediction result</h2><h3 id="ps">Press Predict to see the result</h3><div id="pres"></div><div class="ch" style="height:220px;margin-top:14px"><canvas id="c5"></canvas></div></div></div></section>
+
+<section class="tab" id="t3">
+<div class="g g4"><div class="card k"><small>Training records</small><b id="d1"></b></div><div class="card k b"><small>Total dataset energy</small><b id="d2"></b></div><div class="card k w"><small>Appliance types</small><b id="d3"></b></div><div class="card k"><small>Avg per record</small><b id="d4"></b></div></div>
+<div class="g g2"><div class="card"><h2>Energy by appliance</h2><h3>Total kWh across dataset</h3><div class="ch"><canvas id="c6"></canvas></div></div><div class="card"><h2>Monthly trend</h2><h3>kWh per month</h3><div class="ch"><canvas id="c7"></canvas></div></div></div>
+<div class="g g3"><div class="card"><h2>Manual vs IoT</h2><h3>Dataset source</h3><div class="ch"><canvas id="c8"></canvas></div></div><div class="card"><h2>Average wattage</h2><h3>Per appliance</h3><div class="ch"><canvas id="c9"></canvas></div></div><div class="card"><h2>Watts vs energy</h2><h3>Sampled records</h3><div class="ch"><canvas id="c10"></canvas></div></div></div></section>
+
+<section class="tab" id="t4"><div class="g g21">
+<div class="card"><h2>Live IoT power</h2><h3>ESP32 + PZEM-004T readings</h3><div class="ch" style="height:330px"><canvas id="c11"></canvas></div></div>
+<div class="card"><h2>Latest device reading</h2><h3>&nbsp;</h3><ul id="dev"></ul><button class="gh" id="sim" style="margin-top:14px">Simulate IoT reading</button></div></div>
+<div class="card"><h2>Connect your ESP32</h2><h3>POST readings to your backend with an API key</h3><pre>POST http://&lt;your-pc-ip&gt;:5000/api/readings/iot
+x-api-key: &lt;IOT_API_KEY&gt;
+
+{"deviceId":"esp32-01","voltage":230.1,"current":0.412,"power":76.3,"energyKwh":1.254}</pre><p class="muted">Mains wiring is hazardous. Use a correctly rated enclosed isolated meter and a qualified electrician.</p></div></section>
+
+<section class="tab" id="t5"><div class="card"><h2>All readings</h2><h3 id="cnt"></h3><div class="tb"><input id="q" placeholder="Search appliance…"><select id="sf" style="width:150px"><option value="all">All sources</option><option value="manual">Manual</option><option value="iot">IoT</option></select></div><div class="tw"><table><thead><tr><th>Source</th><th>Appliance</th><th>Watts</th><th>Energy</th><th>Date</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+
+<footer>AI Energy Brain · College Mini Project</footer></main><div class="toast" id="toast"></div>
+<script type="module" src="/src/app.js"></script>
+</body></html>
